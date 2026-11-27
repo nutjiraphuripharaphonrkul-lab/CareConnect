@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ติดตามสถานะสำหรับญาติ - CareConnect</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Prompt', sans-serif;
+        }
+        body {
+            background-color: #f4f7f4;
+            color: #333;
+            line-height: 1.6;
+        }
+        header {
+            background: #ffffff;
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo-area img {
+            height: 40px;
+        }
+        .logo-text {
+            font-size: 20px;
+            font-weight: 600;
+            color: #4A6B52;
+        }
+        .user-menu a {
+            text-decoration: none;
+            color: #d9534f;
+            font-weight: 500;
+            font-size: 14px;
+        }
+        .container {
+            max-width: 700px;
+            margin: 40px auto;
+            background: #ffffff;
+            padding: 30px 40px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        h2 {
+            color: #2F4F36;
+            font-size: 22px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #f0f5f1;
+            padding-bottom: 10px;
+        }
+
+        /* ส่วนข้อมูลผู้ป่วยและอาสาสมัคร */
+        .info-box {
+            background: #f9fbf9;
+            border: 1px solid #e2e8e2;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        .info-box h3 {
+            color: #2F4F36;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+        .info-box p {
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 4px;
+        }
+        .vol-contact {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+            padding-top: 12px;
+            border-top: 1px dashed #d0dad1;
+        }
+        .btn-call {
+            background-color: #5B8266;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            box-shadow: 0 3px 8px rgba(91, 130, 102, 0.3);
+            transition: 0.3s;
+        }
+        .btn-call:hover {
+            background-color: #4A6B52;
+        }
+
+        /* สถานะแบบไทม์ไลน์ */
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+            margin-top: 20px;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 10px;
+            top: 5px;
+            bottom: 5px;
+            width: 3px;
+            background-color: #e2e8e2;
+        }
+        .timeline-item {
+            position: relative;
+            margin-bottom: 25px;
+        }
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+        .timeline-dot {
+            position: absolute;
+            left: -30px;
+            top: 2px;
+            width: 23px;
+            height: 23px;
+            border-radius: 50%;
+            background-color: #ccc;
+            text-align: center;
+            line-height: 23px;
+            font-size: 11px;
+            color: white;
+        }
+        .timeline-item.completed .timeline-dot {
+            background-color: #28a745;
+        }
+        .timeline-item.active .timeline-dot {
+            background-color: #ffc107;
+            box-shadow: 0 0 0 4px rgba(255, 193, 7, 0.2);
+        }
+        .timeline-title {
+            font-weight: 600;
+            font-size: 15px;
+            color: #333;
+        }
+        .timeline-item.active .timeline-title {
+            color: #856404;
+        }
+        .timeline-desc {
+            font-size: 13px;
+            color: #666;
+            margin-top: 2px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 25px;
+            color: #5B8266;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-area">
+            <img src="images/logo.png" alt="Logo">
+            <span class="logo-text">CareConnect</span>
+        </div>
+        <div class="user-menu">
+            <a href="index.html">ออกจากระบบ</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <h2>👨‍👩‍👧 ติดตามสถานะ (มุมมองญาติ / ผู้ดูแล)</h2>
+
+        <!-- ข้อมูลเคสที่ขอความช่วยเหลือ -->
+        <div class="info-box">
+            <h3>📝 รายละเอียดคำร้อง (งาน #101)</h3>
+            <p><strong>ผู้สูงอายุ/ผู้ป่วย:</strong> คุณยายสมศรี ใจดี</p>
+            <p><strong>ประเภท:</strong> พาไปพบแพทย์ ณ รพ.สต.</p>
+            <p><strong>สถานที่:</strong> ชุมชนหลังวัดคลองเตย บ้านเลขที่ 45/2</p>
+            
+            <div class="vol-contact">
+                <div>
+                    <p style="margin: 0; font-weight: 500; color: #2F4F36;">🚗 อาสาสมัครผู้ดูแล: คุณมานะ ใจดี</p>
+                    <p style="margin: 0; font-size: 13px; color: #666;">กำลังเดินทางไปรับคุณยาย (คาดถึงใน 15 นาที)</p>
+                </div>
+                <div>
+                    <a href="tel:0891234567" class="btn-call">📞 โทรหาอาสาสมัคร</a>
+                </div>
+            </div>
+        </div>
+
+        <h3 style="font-size: 16px; color: #2F4F36; margin-bottom: 15px;">สถานะการปฏิบัติงานแบบเรียลไทม์:</h3>
+
+        <!-- ไทม์ไลน์สถานะ -->
+        <div class="timeline">
+            
+            <div class="timeline-item completed">
+                <div class="timeline-dot">✓</div>
+                <div class="timeline-title">1. ส่งคำร้องสำเร็จ</div>
+                <div class="timeline-desc">ระบบบันทึกข้อมูลและกระจายงานไปยังอาสาสมัครในพื้นที่</div>
+            </div>
+
+            <div class="timeline-item completed">
+                <div class="timeline-dot">✓</div>
+                <div class="timeline-title">2. อาสาสมัครรับงานแล้ว</div>
+                <div class="timeline-desc">คุณมานะ ใจดี กดรับดูแลเคสของคุณยายสมศรี</div>
+            </div>
+
+            <div class="timeline-item active">
+                <div class="timeline-dot">🔄</div>
+                <div class="timeline-title">3. อาสาสมัครกำลังเดินทางไปหาผู้ป่วย</div>
+                <div class="timeline-desc">กำลังมุ่งหน้าไปรับผู้ป่วยที่บ้านเลขที่ 45/2</div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot">4</div>
+                <div class="timeline-title">4. ถึงจุดนัดหมาย / พาไปพบแพทย์</div>
+                <div class="timeline-desc">เดินทางถึง รพ.สต. และดูแลระหว่างพบแพทย์</div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot">5</div>
+                <div class="timeline-title">5. ภารกิจเสร็จสิ้น</div>
+                <div class="timeline-desc">ส่งคุณยายกลับบ้านปลอดภัย และบันทึกผลงาน</div>
+            </div>
+
+        </div>
+
+        <a href="history.html" class="back-link">← กลับไปหน้าประวัติการช่วยเหลือ</a>
+    </div>
+
+</body>
+</html>

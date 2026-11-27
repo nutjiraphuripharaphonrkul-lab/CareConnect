@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>บอร์ดงานอาสาสมัคร - CareConnect</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Prompt', sans-serif;
+        }
+        body {
+            background-color: #f4f7f4;
+            color: #333;
+            line-height: 1.6;
+        }
+        /* เมนูด้านบน */
+        header {
+            background: #ffffff;
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo-area img {
+            height: 40px;
+        }
+        .logo-text {
+            font-size: 20px;
+            font-weight: 600;
+            color: #4A6B52;
+        }
+        .volunteer-info {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            font-size: 14px;
+        }
+        .badge-hours {
+            background-color: #e2ede4;
+            color: #4A6B52;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-weight: 500;
+        }
+        .user-menu a {
+            text-decoration: none;
+            color: #d9534f;
+            font-weight: 500;
+        }
+
+        /* ส่วนเนื้อหา */
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        h2 {
+            color: #2F4F36;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        /* การ์ดรายการงาน */
+        .job-card {
+            background: #ffffff;
+            padding: 20px 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 5px solid #5B8266;
+            transition: 0.3s;
+        }
+        .job-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        .job-details h3 {
+            color: #2F4F36;
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+        .job-details p {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 3px;
+        }
+        .job-status {
+            display: inline-block;
+            background-color: #fff3cd;
+            color: #856404;
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            margin-top: 5px;
+            font-weight: 500;
+        }
+        
+        /* ปุ่มกดรับงาน */
+        .btn-accept {
+            background-color: #5B8266;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 15px;
+            font-weight: 500;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+            box-shadow: 0 3px 8px rgba(91, 130, 102, 0.3);
+        }
+        .btn-accept:hover {
+            background-color: #4A6B52;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- เมนูด้านบน -->
+    <header>
+        <div class="logo-area">
+            <img src="images/logo.png" alt="Logo">
+            <span class="logo-text">CareConnect</span>
+        </div>
+        <div class="volunteer-info">
+            <!-- แก้ไขลิงก์ให้ชี้ไปที่หน้าประวัติของอาสาสมัครโดยเฉพาะ -->
+            <a href="volunteer_history.html" style="text-decoration: none; color: #4A6B52; font-weight: 500; background: #e9f0ea; padding: 5px 12px; border-radius: 15px;">📋 ประวัติงานของฉัน</a>
+
+            <span class="badge-hours">⭐ ชั่วโมงจิตอาสา: 12 ชม.</span>
+            <span>👤 อาสาสมัคร: คุณมานะ ใจดี</span>
+            <div class="user-menu">
+                <a href="index.html">ออกจากระบบ</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- เนื้อหาบอร์ดงาน -->
+    <div class="container">
+        <h2>🔍 รายการคำร้องขอความช่วยเหลือในพื้นที่</h2>
+
+        <!-- รายการงานที่ 1 -->
+        <div class="job-card">
+            <div class="job-details">
+                <h3>งานที่ #101: พาผู้สูงอายุไป รพ.สต.</h3>
+                <p>📍 สถานที่: ชุมชนหลังวัดคลองเตย บ้านเลขที่ 45/2</p>
+                <p>📅 วันเวลา: 12 พ.ย. 2569 เวลา 09:00 น.</p>
+                <span class="job-status">⏳ รออาสาสมัครรับงาน</span>
+            </div>
+            <div>
+                <a href="#" class="btn-accept" onclick="alert('รับงานเรียบร้อยแล้ว!')">กดรับงานนี้</a>
+            </div>
+        </div>
+
+        <!-- รายการงานที่ 2 -->
+        <div class="job-card">
+            <div class="job-details">
+                <h3>งานที่ #102: ซื้อยาและอาหารแห้ง</h3>
+                <p>📍 สถานที่: ชุมชนหัวบ้าน บ้านเลขที่ 88/9</p>
+                <p>📅 วันเวลา: 13 พ.ย. 2569 เวลา 14:00 น.</p>
+                <span class="job-status">⏳ รออาสาสมัครรับงาน</span>
+            </div>
+            <div>
+                <a href="#" class="btn-accept" onclick="alert('รับงานเรียบร้อยแล้ว!')">กดรับงานนี้</a>
+            </div>
+        </div>
+
+        <!-- รายการงานที่ 3 -->
+        <div class="job-card">
+            <div class="job-details">
+                <h3>งานที่ #103: เยี่ยมเยียนพูดคุยผู้ป่วยติดเตียง</h3>
+                <p>📍 สถานที่: ชุมชนริมคลอง บ้านเลขที่ 12</p>
+                <p>📅 วันเวลา: 15 พ.ย. 2569 เวลา 10:30 น.</p>
+                <span class="job-status">⏳ รออาสาสมัครรับงาน</span>
+            </div>
+            <div>
+                <a href="#" class="btn-accept" onclick="alert('รับงานเรียบร้อยแล้ว!')">กดรับงานนี้</a>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
